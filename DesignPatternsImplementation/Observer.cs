@@ -25,19 +25,63 @@ namespace DesignPatternsImplementation
 
     public class WeatherData : ISubject
     {
+        private List<IObserver> observers;
+        private double temperature;
+        private double humidity;
+        private double pressure;
+        public WeatherData()
+        {
+            observers = new List<IObserver>();
+        }
         public void RegisterObserver(IObserver observer)
         {
-            throw new NotImplementedException();
+            observers.Add(observer);
         }
 
         public void RemoveObserver(IObserver observer)
         {
-            throw new NotImplementedException();
+            observers.Remove(observer);
         }
         public void NotifyObservers()
         {
-            throw new NotImplementedException();
+            foreach(IObserver observer in observers)
+            {
+                observer.Update(temperature, humidity, pressure);
+            }
         }
 
+        public void SetMesurements(double temperature, double humidity, double pressure)
+        {
+            this.temperature = temperature;
+            this.pressure = pressure;
+            this.humidity = humidity;
+            NotifyObservers();
+        }
+    }
+
+    public class CurrentConditionDisplay : IObserver, IDisplayElement
+    {
+        private double temperature;
+        private double humidity;
+        private double pressure;
+        private ISubject weatherData;
+
+        public CurrentConditionDisplay(ISubject weatherData)
+        {
+            this.weatherData = weatherData;
+            weatherData.RegisterObserver(this);
+        }
+        public void Display()
+        {
+           Console.WriteLine($"Current Conditions: Temperature : {temperature}, Humidity : {humidity}, Pressure : {pressure}");
+        }
+
+        public void Update(double temp, double humidity, double pressure)
+        {
+            this.pressure = pressure;
+            this.temperature = temp;
+            this.humidity = humidity;
+            Display();
+        }
     }
 }
