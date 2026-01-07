@@ -52,3 +52,8 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+/.vs/DesignPatternsImplementation/CopilotIndices/17.12.38.29086
+/.vs/DesignPatternsImplementation/FileContentIndex
+/.vs
+/DesignPatternsImplementation/.vs/DesignPatternsImplementation
+/DesignPatternsImplementation/Properties/launchSettings.json
